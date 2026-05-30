@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Porra Mundialista ⚽</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green: #1a7a3c; --green-light: #25a050; --green-dark: #0f4f26;
+  --gold: #f5c842; --gold-dark: #c9a020;
+  --bg: #0d1f13; --card: #132219; --card2: #1a2e20;
+  --border: rgba(255,255,255,0.08); --border2: rgba(255,255,255,0.14);
+  --text: #e8f0ea; --text2: #8fa894; --red: #d63030; --blue: #3b82f6;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; min-height: 100vh; }
+
+/* HEADER */
+header { background: var(--green-dark); border-bottom: 3px solid var(--gold); padding: 1.2rem 2rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.logo { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: var(--gold); letter-spacing: 2px; }
+.logo span { color: var(--text); }
+nav { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+nav button { background: transparent; border: 1px solid var(--border2); color: var(--text2); padding: 0.4rem 0.9rem; border-radius: 6px; cursor: pointer; font-family: 'DM Sans', sans-serif; font-size: 0.82rem; font-weight: 500; transition: all 0.15s; }
+nav button:hover, nav button.active { background: var(--gold); color: var(--bg); border-color: var(--gold); }
+
+main { max-width: 920px; margin: 0 auto; padding: 2rem 1rem; }
+.section { display: none; }
+.section.active { display: block; }
+h2 { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; color: var(--gold); letter-spacing: 1px; margin-bottom: 1.2rem; }
+h3 { font-size: 1rem; font-weight: 600; color: var(--text); margin-bottom: 1rem; }
+
+/* CARDS */
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.2rem; margin-bottom: 1rem; }
+.card2 { background: var(--card2); border: 1px solid var(--border); border-radius: 8px; padding: 1rem; margin-bottom: 0.75rem; }
+
+/* TABLA CLASIFICACION */
+.rank-table { width: 100%; border-collapse: collapse; }
+.rank-table th { text-align: left; color: var(--text2); font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--border); }
+.rank-table td { padding: 0.75rem; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+.rank-table tr:last-child td { border-bottom: none; }
+.rank-table tr:first-child td { color: var(--gold); font-weight: 600; }
+.rank-num { font-family: 'Bebas Neue', sans-serif; font-size: 1.2rem; color: var(--text2); }
+.rank-1 .rank-num { color: var(--gold); }
+.rank-2 .rank-num { color: #c0c0c0; }
+.rank-3 .rank-num { color: #cd7f32; }
+.pts-big { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; color: var(--gold); }
+
+/* PARTIDO CARD */
+.partido-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1rem 1.2rem; margin-bottom: 0.75rem; }
+.partido-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
+.fase-tag { background: var(--green-dark); color: var(--gold); font-size: 0.7rem; font-weight: 600; padding: 0.2rem 0.5rem; border-radius: 4px; text-transform: uppercase; }
+.partido-equipos { display: grid; grid-template-columns: 1fr auto 1fr; gap: 0.75rem; align-items: center; text-align: center; }
+.equipo { font-weight: 600; font-size: 0.95rem; }
+.equipo.right { text-align: right; }
+.resultado { font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; color: var(--gold); white-space: nowrap; }
+.partido-meta { font-size: 0.75rem; color: var(--text2); margin-top: 0.5rem; display: flex; gap: 1rem; flex-wrap: wrap; }
+.cerrado-badge { background: rgba(214,48,48,0.15); color: var(--red); border: 1px solid rgba(214,48,48,0.3); font-size: 0.7rem; padding: 0.15rem 0.5rem; border-radius: 4px; }
+.abierto-badge { background: rgba(37,160,80,0.15); color: #4ade80; border: 1px solid rgba(37,160,80,0.3); font-size: 0.7rem; padding: 0.15rem 0.5rem; border-radius: 4px; }
+
+/* PRONOSTICO ROW */
+.pron-row { display: grid; grid-template-columns: 1fr auto auto auto auto; gap: 0.5rem; align-items: center; padding: 0.6rem 0; border-bottom: 1px solid var(--border); font-size: 0.85rem; }
+.pron-row:last-child { border-bottom: none; }
+.chip { background: var(--card2); color: var(--text2); font-family: 'Bebas Neue', sans-serif; font-size: 1rem; padding: 0.1rem 0.5rem; border-radius: 5px; min-width: 2rem; text-align: center; }
+.chip.exact { background: rgba(245,200,66,0.2); color: var(--gold); }
+.chip.pos { background: rgba(59,130,246,0.2); color: var(--blue); }
+.chip.neg { color: var(--red); }
+.bomba-tag { color: #f97316; font-size: 0.8rem; }
+
+/* FORMULARIOS */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.form-grid.g3 { grid-template-columns: 1fr 1fr 1fr; }
+.form-group { display: flex; flex-direction: column; gap: 0.35rem; }
+.form-group label { font-size: 0.75rem; font-weight: 600; color: var(--text2); text-transform: uppercase; letter-spacing: 0.05em; }
+input, select, textarea { background: var(--bg); border: 1px solid var(--border2); color: var(--text); padding: 0.55rem 0.75rem; border-radius: 7px; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; width: 100%; outline: none; transition: border-color 0.15s; }
+input:focus, select:focus { border-color: var(--gold); }
+input[type="number"] { -moz-appearance: textfield; }
+
+/* BOTONES */
+.btn { background: var(--gold); color: var(--bg); border: none; padding: 0.6rem 1.2rem; border-radius: 7px; font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 0.88rem; cursor: pointer; transition: background 0.15s; }
+.btn:hover { background: var(--gold-dark); }
+.btn-sm { padding: 0.35rem 0.75rem; font-size: 0.8rem; }
+.btn-ghost { background: var(--card2); color: var(--text); }
+.btn-ghost:hover { background: var(--border2); }
+.btn-red { background: rgba(214,48,48,0.8); color: #fff; }
+.btn-red:hover { background: var(--red); }
+
+/* MSGS */
+.msg { font-size: 0.82rem; margin-top: 0.5rem; min-height: 1.2rem; }
+.msg.ok { color: #4ade80; }
+.msg.err { color: var(--red); }
+
+.empty { color: var(--text2); font-style: italic; font-size: 0.88rem; text-align: center; padding: 2rem; }
+
+/* MODAL */
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: flex; align-items: center; justify-content: center; z-index: 1000; padding: 1rem; }
+.modal { background: var(--card); border: 1px solid var(--border2); border-radius: 14px; padding: 2rem; max-width: 420px; width: 100%; }
+.modal h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 1.2rem; }
+
+/* PRON ENTRY */
+.pron-entry-grid { display: grid; grid-template-columns: 1fr auto auto auto; gap: 0.5rem; align-items: center; padding: 0.6rem 0; border-bottom: 1px solid var(--border); }
+.pron-entry-grid:last-child { border-bottom: none; }
+.score-inputs { display: flex; align-items: center; gap: 0.3rem; }
+.score-inputs input { width: 2.8rem; text-align: center; padding: 0.4rem; }
+.score-sep { color: var(--text2); font-weight: 600; }
+.bomba-btn { background: var(--card2); border: 1px solid var(--border2); color: var(--text2); padding: 0.4rem 0.6rem; border-radius: 6px; cursor: pointer; font-size: 0.9rem; transition: all 0.15s; }
+.bomba-btn.active { background: rgba(249,115,22,0.2); color: #f97316; border-color: #f97316; }
+.partido-mini { font-size: 0.82rem; color: var(--text); }
+.partido-mini-fase { font-size: 0.7rem; color: var(--text2); }
+
+/* SELECTOR JUGADOR */
+.jugador-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 0.6rem; margin-bottom: 1.5rem; }
+.jugador-btn { background: var(--card2); border: 1px solid var(--border2); color: var(--text); padding: 0.7rem; border-radius: 8px; cursor: pointer; text-align: center; font-family: 'DM Sans', sans-serif; font-size: 0.88rem; font-weight: 500; transition: all 0.15s; }
+.jugador-btn:hover, .jugador-btn.selected { background: rgba(245,200,66,0.15); border-color: var(--gold); color: var(--gold); }
+
+/* PARTIDOS PREVIOS GRID */
+.pvc-grid { display: grid; gap: 0.75rem; }
+.pvc { background: var(--card2); border-radius: 8px; padding: 0.9rem 1rem; display: flex; justify-content: space-between; align-items: center; }
+.pvc-label { font-size: 0.78rem; font-weight: 600; color: var(--text2); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.25rem; }
+.pvc-val { font-size: 0.9rem; color: var(--text); }
+.pvc-pts { font-family: 'Bebas Neue', sans-serif; font-size: 1.3rem; color: var(--gold); }
+
+/* REGLAS */
+.regla-bloque { margin-bottom: 1.5rem; }
+.regla-bloque h4 { font-weight: 600; color: var(--gold); margin-bottom: 0.5rem; font-size: 0.95rem; }
+.regla-bloque p, .regla-bloque li { font-size: 0.88rem; color: var(--text2); line-height: 1.6; }
+.regla-bloque ul { padding-left: 1.2rem; }
+.mult-table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; }
+.mult-table td { padding: 0.4rem 0.75rem; font-size: 0.85rem; border-bottom: 1px solid var(--border); }
+.mult-table td:first-child { color: var(--text2); }
+.mult-table td:last-child { color: var(--gold); font-weight: 600; text-align: right; }
+
+/* TABS DENTRO DE SECCIÓN */
+.tab-bar { display: flex; gap: 0.4rem; margin-bottom: 1.2rem; border-bottom: 1px solid var(--border); padding-bottom: 0.75rem; }
+.tab-btn { background: transparent; border: none; color: var(--text2); font-family: 'DM Sans', sans-serif; font-size: 0.88rem; font-weight: 500; cursor: pointer; padding: 0.4rem 0.8rem; border-radius: 6px; transition: all 0.15s; }
+.tab-btn.active { background: var(--gold); color: var(--bg); }
+
+/* ADMIN TABS */
+.adm-section { display: none; }
+.adm-section.active { display: block; }
+
+@media (max-width: 600px) {
+  header { padding: 1rem; }
+  .form-grid { grid-template-columns: 1fr; }
+  .form-grid.g3 { grid-template-columns: 1fr 1fr; }
+  .pron-entry-grid { grid-template-columns: 1fr; gap: 0.3rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- MODAL ADMIN LOGIN -->
+<div class="modal-overlay" id="modal-admin" style="display:none;">
+  <div class="modal">
+    <h3>🔐 Acceso admin</h3>
+    <p style="font-size:0.85rem;color:var(--text2);margin-bottom:1rem;">Solo el organizador puede entrar aquí.</p>
+    <div class="form-group" style="margin-bottom:1rem;">
+      <label>Contraseña</label>
+      <input type="password" id="pwd-input" placeholder="Contraseña..." onkeydown="if(event.key==='Enter')checkPwd()">
+    </div>
+    <div id="pwd-msg" class="msg err"></div>
+    <div style="display:flex;gap:0.75rem;margin-top:1rem;">
+      <button class="btn" onclick="checkPwd()">Entrar</button>
+      <button class="btn btn-ghost" onclick="closeModal('modal-admin')">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: SELECCIONAR JUGADOR PARA PRONÓSTICOS -->
+<div class="modal-overlay" id="modal-sel-jugador" style="display:none;">
+  <div class="modal" style="max-width:500px;">
+    <h3>¿Quién eres?</h3>
+    <p style="font-size:0.85rem;color:var(--text2);margin-bottom:1.2rem;">Selecciona tu nombre para introducir tus pronósticos.</p>
+    <div class="jugador-grid" id="jugador-selector-grid"></div>
+    <button class="btn btn-ghost" onclick="closeModal('modal-sel-jugador')">Cancelar</button>
+  </div>
+</div>
+
+<header>
+  <div class="logo">⚽ Porra <span>Mundialista</span></div>
+  <nav>
+    <button class="active" onclick="showSection('clasificacion',this)">Clasificación</button>
+    <button onclick="showSection('partidos',this)">Partidos</button>
+    <button onclick="showSection('mis-pronosticos',this)">Mis pronósticos</button>
+    <button onclick="showSection('pronosticos-view',this)">Ver pronósticos</button>
+    <button onclick="showSection('previos',this)">Premios previos</button>
+    <button onclick="showSection('reglas',this)">Reglas</button>
+    <button id="btn-admin" onclick="showSection('admin',this)" style="display:none">⚙️ Admin</button>
+    <button id="btn-login" onclick="showAdminLogin()">🔐 Admin</button>
+  </nav>
+</header>
+
+<main>
+
+<!-- CLASIFICACIÓN -->
+<section id="clasificacion" class="section active">
+  <h2>Clasificación</h2>
+  <div class="card">
+    <table class="rank-table">
+      <thead><tr><th>#</th><th>Jugador</th><th>Partidos</th><th>Premios previos</th><th>Total</th></tr></thead>
+      <tbody id="tabla-clasificacion"></tbody>
+    </table>
+    <div id="clasificacion-empty" class="empty" style="display:none">Aún no hay jugadores registrados.</div>
+  </div>
+  <p style="font-size:0.75rem;color:var(--text2);">💣 = usó partido bomba</p>
+</section>
+
+<!-- PARTIDOS -->
+<section id="partidos" class="section">
+  <h2>Partidos</h2>
+  <div id="lista-partidos"></div>
+  <div id="partidos-empty" class="empty">Aún no hay partidos registrados.</div>
+</section>
+
+<!-- MIS PRONÓSTICOS -->
+<section id="mis-pronosticos" class="section">
+  <h2>Mis pronósticos</h2>
+  <div id="mis-pron-jugador-bar" style="display:none;margin-bottom:1.2rem;">
+    <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+      <span style="font-size:0.9rem;">Introduciendo pronósticos como: <strong id="mis-pron-nombre" style="color:var(--gold);"></strong></span>
+      <button class="btn btn-sm btn-ghost" onclick="cambiarJugador()">Cambiar</button>
+    </div>
+  </div>
+  <div id="mis-pron-select-prompt">
+    <div class="card" style="text-align:center;">
+      <p style="color:var(--text2);margin-bottom:1rem;">Selecciona tu nombre para ver y añadir tus pronósticos</p>
+      <button class="btn" onclick="openSelJugador()">Seleccionar jugador</button>
+    </div>
+  </div>
+  <div id="mis-pron-content" style="display:none;">
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="showMisPronTab('pendientes',this)">Pendientes</button>
+      <button class="tab-btn" onclick="showMisPronTab('enviados',this)">Enviados</button>
+    </div>
+    <div id="mis-pron-pendientes"></div>
+    <div id="mis-pron-enviados" style="display:none;"></div>
+    <div id="mis-pron-guardar-bar" style="display:none;margin-top:1rem;">
+      <button class="btn" onclick="guardarMisPron()">💾 Guardar pronósticos</button>
+      <div id="msg-mis-pron" class="msg"></div>
+    </div>
+  </div>
+</section>
+
+<!-- VER PRONÓSTICOS (solo admin o tras cierre) -->
+<section id="pronosticos-view" class="section">
+  <h2>Ver pronósticos</h2>
+  <div id="pron-view-bloqueado" class="card" style="text-align:center;">
+    <p style="color:var(--text2);margin-bottom:0.5rem;">Los pronósticos de cada jugador son privados hasta que el partido se cierra.</p>
+    <p style="font-size:0.82rem;color:var(--text2);">Los admins pueden verlos desde el panel de admin.</p>
+  </div>
+  <div id="pron-view-content" style="display:none;">
+    <div style="margin-bottom:1rem;">
+      <label style="font-size:0.75rem;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:0.05em;display:block;margin-bottom:0.35rem;">Ver jugador</label>
+      <select id="select-jugador-pron" onchange="renderPronosticosView()" style="max-width:250px;"></select>
+    </div>
+    <div id="lista-pronosticos-view"></div>
+  </div>
+</section>
+
+<!-- PREMIOS PREVIOS -->
+<section id="previos" class="section">
+  <h2>Premios previos</h2>
+  <p style="font-size:0.85rem;color:var(--text2);margin-bottom:1.2rem;">Pronósticos realizados antes del torneo.</p>
+  <div id="lista-previos"></div>
+  <div id="previos-empty" class="empty">Aún no hay premios previos registrados.</div>
+</section>
+
+<!-- REGLAS -->
+<section id="reglas" class="section">
+  <h2>Reglamento</h2>
+  <div class="card">
+    <div class="regla-bloque">
+      <h4>Sistema de puntos por partido</h4>
+      <ul>
+        <li><strong>Resultado exacto:</strong> 3 puntos × multiplicador de fase</li>
+        <li><strong>Ganador correcto (no exacto):</strong> 1 punto × multiplicador de fase</li>
+        <li><strong>Empate correcto (no exacto):</strong> 1 punto × multiplicador de fase</li>
+        <li><strong>Fallo:</strong> 0 puntos</li>
+      </ul>
+    </div>
+    <div class="regla-bloque">
+      <h4>Multiplicadores por fase</h4>
+      <table class="mult-table">
+        <tr><td>Fase de grupos</td><td>×1</td></tr>
+        <tr><td>Octavos de final</td><td>×2</td></tr>
+        <tr><td>Cuartos de final</td><td>×4</td></tr>
+        <tr><td>Semifinales</td><td>×6</td></tr>
+        <tr><td>Final</td><td>×10</td></tr>
+      </table>
+    </div>
+    <div class="regla-bloque">
+      <h4>Partido bomba 💣</h4>
+      <p>Cada participante puede designar UN partido bomba. Los puntos obtenidos en ese partido se multiplican por 2 adicional (encima del multiplicador de fase). Solo puede usarse una vez durante todo el torneo y debe marcarse antes de que empiece el partido.</p>
+    </div>
+    <div class="regla-bloque">
+      <h4>Premios previos al torneo</h4>
+      <ul>
+        <li>Campeón: +10 puntos</li>
+        <li>Subcampeón: +5 puntos</li>
+        <li>Semifinalistas (2): +3 puntos cada uno</li>
+        <li>Goleador del torneo: +5 puntos</li>
+        <li>MVP del torneo: +3 puntos</li>
+        <li>Total de goles (exacto): +5 puntos</li>
+      </ul>
+    </div>
+    <div class="regla-bloque">
+      <h4>Entrada de pronósticos</h4>
+      <p>Cada participante introduce su propio pronóstico desde la sección "Mis pronósticos". Los pronósticos se cierran automáticamente cuando arranca el partido (según la hora registrada). Una vez cerrados no se pueden modificar.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ADMIN -->
+<section id="admin" class="section">
+  <h2>⚙️ Panel de admin</h2>
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="showAdmTab('adm-jugadores',this)">Jugadores</button>
+    <button class="tab-btn" onclick="showAdmTab('adm-partidos',this)">Partidos</button>
+    <button class="tab-btn" onclick="showAdmTab('adm-resultados',this)">Resultados</button>
+    <button class="tab-btn" onclick="showAdmTab('adm-previos-adm',this)">Premios previos</button>
+    <button class="tab-btn" onclick="showAdmTab('adm-config',this)">Config</button>
+  </div>
+
+  <!-- JUGADORES -->
+  <div id="adm-jugadores" class="adm-section active">
+    <div class="card">
+      <h3>Añadir jugador</h3>
+      <div style="display:flex;gap:0.75rem;align-items:flex-end;">
+        <div class="form-group" style="flex:1;">
+          <label>Nombre</label>
+          <input type="text" id="adm-jugador-nombre" placeholder="Nombre del participante">
+        </div>
+        <button class="btn" onclick="addJugador()">Añadir</button>
+      </div>
+      <div id="msg-jugador" class="msg"></div>
+    </div>
+    <div class="card">
+      <h3>Participantes</h3>
+      <div id="lista-jugadores-adm"></div>
+    </div>
+  </div>
+
+  <!-- PARTIDOS -->
+  <div id="adm-partidos" class="adm-section">
+      <div class="card" style="border-color:rgba(245,200,66,0.3);background:rgba(245,200,66,0.05);">
+        <h3>⚡ Carga rápida</h3>
+        <p style="font-size:0.85rem;color:var(--text2);margin-bottom:1rem;">Carga automáticamente los 72 partidos de fase de grupos del Mundial 2026 con fechas y horas en horario de España.</p>
+        <button class="btn" onclick="loadMundial()">🌍 Cargar Mundial 2026</button>
+      </div>
+    <div class="card">
+      <h3>Añadir partido manualmente</h3>
+      <div class="form-grid g3" style="margin-bottom:0.75rem;">
+        <div class="form-group">
+          <label>Equipo local</label>
+          <input type="text" id="adm-local" placeholder="España">
+        </div>
+        <div class="form-group">
+          <label>Equipo visitante</label>
+          <input type="text" id="adm-visitante" placeholder="Alemania">
+        </div>
+        <div class="form-group">
+          <label>Fase</label>
+          <select id="adm-fase">
+            <option value="grupos">Fase de grupos (×1)</option>
+            <option value="octavos">Octavos (×2)</option>
+            <option value="cuartos">Cuartos (×4)</option>
+            <option value="semis">Semifinales (×6)</option>
+            <option value="final">Final (×10)</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-grid" style="margin-bottom:0.75rem;">
+        <div class="form-group">
+          <label>Fecha y hora de inicio</label>
+          <input type="datetime-local" id="adm-datetime">
+        </div>
+        <div class="form-group">
+          <label>Grupo (opcional)</label>
+          <input type="text" id="adm-grupo" placeholder="Grupo A">
+        </div>
+      </div>
+      <button class="btn" onclick="addPartido()">Añadir partido</button>
+      <div id="msg-partido" class="msg"></div>
+    </div>
+    <div class="card">
+      <h3>Partidos registrados</h3>
+      <div id="lista-partidos-adm"></div>
+      <div id="partidos-adm-empty" class="empty" style="display:none;">No hay partidos.</div>
+    </div>
+  </div>
+
+  <!-- RESULTADOS -->
+  <div id="adm-resultados" class="adm-section">
+    <div class="card">
+      <h3>Registrar resultado</h3>
+      <div class="form-grid" style="margin-bottom:0.75rem;">
+        <div class="form-group">
+          <label>Partido</label>
+          <select id="adm-partido-sel" onchange="renderPronAdm()"></select>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;">
+          <div class="form-group">
+            <label>Goles local</label>
+            <input type="number" id="adm-gl" min="0" value="0">
+          </div>
+          <div class="form-group">
+            <label>Goles visitante</label>
+            <input type="number" id="adm-gv" min="0" value="0">
+          </div>
+        </div>
+      </div>
+      <div id="adm-pron-container"></div>
+      <button class="btn" onclick="guardarResultado()" style="margin-top:0.75rem;">Guardar resultado y calcular puntos</button>
+      <div id="msg-resultado" class="msg"></div>
+    </div>
+  </div>
+
+  <!-- PREMIOS PREVIOS -->
+  <div id="adm-previos-adm" class="adm-section">
+    <div class="card">
+      <h3>Registrar aciertos de premios previos</h3>
+      <p style="font-size:0.82rem;color:var(--text2);margin-bottom:1rem;">Selecciona qué jugadores acertaron cada categoría.</p>
+      <div id="adm-previos-form"></div>
+      <button class="btn" onclick="guardarPrevios()" style="margin-top:1rem;">Guardar premios previos</button>
+      <div id="msg-previos" class="msg"></div>
+    </div>
+  </div>
+
+  <!-- CONFIG -->
+  <div id="adm-config" class="adm-section">
+    <div class="card">
+      <h3>Cambiar contraseña</h3>
+      <div class="form-grid" style="margin-bottom:0.75rem;">
+        <div class="form-group">
+          <label>Nueva contraseña</label>
+          <input type="password" id="cfg-pwd1" placeholder="Nueva contraseña">
+        </div>
+        <div class="form-group">
+          <label>Confirmar</label>
+          <input type="password" id="cfg-pwd2" placeholder="Repite la contraseña">
+        </div>
+      </div>
+      <button class="btn" onclick="cambiarPwd()">Cambiar contraseña</button>
+      <div id="msg-cfg-pwd" class="msg"></div>
+    </div>
+    <div class="card">
+      <h3>Reiniciar datos</h3>
+      <p style="font-size:0.85rem;color:var(--text2);margin-bottom:1rem;">Elimina todos los datos de la porra. Esta acción no se puede deshacer.</p>
+      <button class="btn btn-red" onclick="resetData()">⚠️ Reiniciar todo</button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+// ─── CONSTANTES ──────────────────────────────────────────────────────
+const MULT = { grupos:1, octavos:2, cuartos:4, semis:6, final:10 };
+const MULT_LABEL = { grupos:'Grupos ×1', octavos:'Octavos ×2', cuartos:'Cuartos ×4', semis:'Semis ×6', final:'Final ×10' };
+const PREVIOS_CATS = [
+  { id:'campeon',     label:'Campeón',        pts:10 },
+  { id:'subcampeon',  label:'Subcampeón',     pts:5  },
+  { id:'semi1',       label:'Semifinalista 1',pts:3  },
+  { id:'semi2',       label:'Semifinalista 2',pts:3  },
+  { id:'goleador',    label:'Goleador',       pts:5  },
+  { id:'mvp',         label:'MVP',            pts:3  },
+  { id:'goles_total', label:'Total de goles', pts:5  },
+];
+
+// ─── STORAGE ──────────────────────────────────────────────────────────
+const KEY = 'porra_v3';
+function ld() {
+  try { return JSON.parse(localStorage.getItem(KEY)) || defData(); }
+  catch(e) { return defData(); }
+}
+function sv(d) { localStorage.setItem(KEY, JSON.stringify(d)); }
+function defData() {
+  return { pwd:'porra2026', jugadores:[], partidos:[], previosAciertos:{} };
+}
+
+// ─── HELPERS ──────────────────────────────────────────────────────────
+function partidoCerrado(p) {
+  if (!p.datetime) return false;
+  return new Date() >= new Date(p.datetime);
+}
+function calcPuntos(pron, gl, gv, bomba, fase) {
+  if (gl === null || gl === undefined) return null;
+  let pts = 0;
+  if (pron.gl == gl && pron.gv == gv) pts = 3;
+  else {
+    const pronGana = pron.gl > pron.gv ? 'L' : (pron.gl < pron.gv ? 'V' : 'E');
+    const realGana = gl > gv ? 'L' : (gl < gv ? 'V' : 'E');
+    if (pronGana === realGana) pts = 1;
+  }
+  pts *= (MULT[fase] || 1);
+  if (bomba) pts *= 2;
+  return pts;
+}
+
+// ─── NAV ──────────────────────────────────────────────────────────────
+function showSection(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (btn) btn.classList.add('active');
+  if (id === 'clasificacion') renderClasificacion();
+  if (id === 'partidos') renderPartidos();
+  if (id === 'mis-pronosticos') renderMisPronosticos();
+  if (id === 'pronosticos-view') renderPronosticosViewSection();
+  if (id === 'previos') renderPrevios();
+  if (id === 'admin') renderAdmin();
+}
+function showAdmTab(id, btn) {
+  document.querySelectorAll('.adm-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-bar .tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  if (id === 'adm-resultados') renderAdmResultados();
+  if (id === 'adm-previos-adm') renderAdmPrevios();
+  if (id === 'adm-jugadores') renderAdmJugadores();
+  if (id === 'adm-partidos') renderAdmPartidos();
+}
+function showMisPronTab(tab, btn) {
+  document.querySelectorAll('#mis-pronosticos .tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('mis-pron-pendientes').style.display = tab==='pendientes' ? '' : 'none';
+  document.getElementById('mis-pron-enviados').style.display = tab==='enviados' ? '' : 'none';
+}
+
+// ─── ADMIN LOGIN ──────────────────────────────────────────────────────
+let isAdmin = false;
+function showAdminLogin() { document.getElementById('modal-admin').style.display='flex'; document.getElementById('pwd-input').value=''; document.getElementById('pwd-msg').textContent=''; }
+function closeModal(id) { document.getElementById(id).style.display='none'; }
+function checkPwd() {
+  const d = ld();
+  if (document.getElementById('pwd-input').value === d.pwd) {
+    isAdmin = true;
+    closeModal('modal-admin');
+    document.getElementById('btn-admin').style.display='';
+    document.getElementById('btn-login').style.display='none';
+    showSection('admin', document.getElementById('btn-admin'));
+  } else {
+    document.getElementById('pwd-msg').textContent = 'Contraseña incorrecta.';
+  }
+}
+
+// ─── CLASIFICACIÓN ────────────────────────────────────────────────────
+function calcPuntosJugador(j, partidos, previosAciertos) {
+  let pts = 0;
+  partidos.forEach(p => {
+    if (p.gl === null || p.gl === undefined) return;
+    const pron = (j.pronosticos || {})[p.id];
+    if (!pron) return;
+    pts += calcPuntos(pron, p.gl, p.gv, pron.bomba, p.fase);
+  });
+  PREVIOS_CATS.forEach(cat => {
+    const acc = previosAciertos[cat.id] || [];
+    if (acc.includes(j.id)) pts += cat.pts;
+  });
+  return pts;
+}
+function renderClasificacion() {
+  const d = ld();
+  const tbody = document.getElementById('tabla-clasificacion');
+  const empty = document.getElementById('clasificacion-empty');
+  if (!d.jugadores.length) { tbody.innerHTML=''; empty.style.display=''; return; }
+  empty.style.display='none';
+  const rows = d.jugadores.map(j => {
+    let ptsPart = 0, usoBomba = false;
+    d.partidos.forEach(p => {
+      if (p.gl === null || p.gl === undefined) return;
+      const pron = (j.pronosticos || {})[p.id];
+      if (!pron) return;
+      const pt = calcPuntos(pron, p.gl, p.gv, pron.bomba, p.fase);
+      ptsPart += pt;
+      if (pron.bomba) usoBomba = true;
+    });
+    let ptsPrev = 0;
+    PREVIOS_CATS.forEach(cat => { if ((d.previosAciertos[cat.id]||[]).includes(j.id)) ptsPrev += cat.pts; });
+    return { j, ptsPart, ptsPrev, total: ptsPart + ptsPrev, usoBomba };
+  }).sort((a,b) => b.total - a.total);
+
+  tbody.innerHTML = rows.map((r, i) => `
+    <tr class="rank-${i+1}">
+      <td><span class="rank-num">${i+1}</span></td>
+      <td>${r.j.nombre}${r.usoBomba ? ' 💣' : ''}</td>
+      <td>${r.ptsPart}</td>
+      <td>${r.ptsPrev}</td>
+      <td><span class="pts-big">${r.total}</span></td>
+    </tr>`).join('');
+}
+
+// ─── PARTIDOS ─────────────────────────────────────────────────────────
+function renderPartidos() {
+  const d = ld();
+  const el = document.getElementById('lista-partidos');
+  const empty = document.getElementById('partidos-empty');
+  if (!d.partidos.length) { el.innerHTML=''; empty.style.display=''; return; }
+  empty.style.display='none';
+  el.innerHTML = d.partidos.map(p => {
+    const cerrado = partidoCerrado(p);
+    const jugado = p.gl !== null && p.gl !== undefined;
+    const dtStr = p.datetime ? new Date(p.datetime).toLocaleString('es-ES',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}) : '';
+    return `<div class="partido-card">
+      <div class="partido-header">
+        <span class="fase-tag">${MULT_LABEL[p.fase]}</span>
+        ${cerrado && !jugado ? '<span class="cerrado-badge">Cerrado</span>' : ''}
+        ${!cerrado ? '<span class="abierto-badge">Abierto</span>' : ''}
+        ${jugado ? '<span style="font-size:0.75rem;color:#4ade80;">✓ Jugado</span>' : ''}
+      </div>
+      <div class="partido-equipos">
+        <div class="equipo">${p.local}</div>
+        <div class="resultado">${jugado ? `${p.gl} - ${p.gv}` : (dtStr || '- vs -')}</div>
+        <div class="equipo right">${p.visitante}</div>
+      </div>
+      <div class="partido-meta">
+        ${p.grupo ? `<span>Grupo ${p.grupo}</span>` : ''}
+        ${dtStr ? `<span>🕐 ${dtStr}</span>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ─── MIS PRONÓSTICOS ──────────────────────────────────────────────────
+let miJugadorId = null;
+let misPronsTemp = {}; // { partidoId: { gl, gv, bomba } }
+
+function openSelJugador() {
+  const d = ld();
+  const grid = document.getElementById('jugador-selector-grid');
+  if (!d.jugadores.length) { alert('El admin aún no ha añadido participantes.'); return; }
+  grid.innerHTML = d.jugadores.map(j =>
+    `<button class="jugador-btn" onclick="selectJugador(${j.id})">${j.nombre}</button>`
+  ).join('');
+  document.getElementById('modal-sel-jugador').style.display='flex';
+}
+function selectJugador(id) {
+  miJugadorId = id;
+  const d = ld();
+  const j = d.jugadores.find(x => x.id === id);
+  if (!j) return;
+  closeModal('modal-sel-jugador');
+  // Cargar pronósticos existentes en temp
+  misPronsTemp = JSON.parse(JSON.stringify(j.pronosticos || {}));
+  document.getElementById('mis-pron-nombre').textContent = j.nombre;
+  document.getElementById('mis-pron-jugador-bar').style.display='';
+  document.getElementById('mis-pron-select-prompt').style.display='none';
+  document.getElementById('mis-pron-content').style.display='';
+  renderMisPronosticos();
+}
+function cambiarJugador() {
+  miJugadorId = null;
+  misPronsTemp = {};
+  document.getElementById('mis-pron-jugador-bar').style.display='none';
+  document.getElementById('mis-pron-select-prompt').style.display='';
+  document.getElementById('mis-pron-content').style.display='none';
+}
+function renderMisPronosticos() {
+  if (!miJugadorId) return;
+  const d = ld();
+  const j = d.jugadores.find(x => x.id === miJugadorId);
+  if (!j) return;
+
+  const pendientes = d.partidos.filter(p => !partidoCerrado(p) && (p.gl === null || p.gl === undefined));
+  const enviados = d.partidos.filter(p => partidoCerrado(p) || (p.gl !== null && p.gl !== undefined));
+
+  // Pendientes
+  const elPend = document.getElementById('mis-pron-pendientes');
+  if (!pendientes.length) {
+    elPend.innerHTML = '<div class="empty">No hay partidos abiertos en este momento.</div>';
+    document.getElementById('mis-pron-guardar-bar').style.display='none';
+  } else {
+    document.getElementById('mis-pron-guardar-bar').style.display='';
+    const j_pron = j.pronosticos || {};
+    // ¿ya usó bomba?
+    const bombUsada = Object.values(j_pron).some(p => p.bomba) || Object.values(misPronsTemp).some(p => p && p.bomba && !j_pron[Object.keys(misPronsTemp).find(k => misPronsTemp[k] === p)]?.bomba);
+    const bombUsadaReal = Object.values(j.pronosticos||{}).some(p=>p.bomba);
+
+    elPend.innerHTML = `<div class="card">
+      <p style="font-size:0.8rem;color:var(--text2);margin-bottom:1rem;">Introduce tus pronósticos. Se guardarán cuando pulses "Guardar". Los partidos se cierran automáticamente a la hora de inicio.</p>
+      ${pendientes.map(p => {
+        const pron = misPronsTemp[p.id] || j_pron[p.id] || { gl:'', gv:'', bomba:false };
+        const bombBloq = bombUsadaReal && !(j_pron[p.id] && j_pron[p.id].bomba) && !pron.bomba;
+        const dtStr = p.datetime ? new Date(p.datetime).toLocaleString('es-ES',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}) : '';
+        return `<div class="pron-entry-grid" id="pentry-${p.id}">
+          <div>
+            <div class="partido-mini">${p.local} vs ${p.visitante}</div>
+            <div class="partido-mini-fase">${MULT_LABEL[p.fase]}${dtStr ? ' · '+dtStr : ''}</div>
+          </div>
+          <div class="score-inputs">
+            <input type="number" min="0" max="20" value="${pron.gl}" id="mp-gl-${p.id}" style="width:2.8rem;text-align:center;padding:0.4rem;" onchange="updateMiPron(${p.id})">
+            <span class="score-sep">-</span>
+            <input type="number" min="0" max="20" value="${pron.gv}" id="mp-gv-${p.id}" style="width:2.8rem;text-align:center;padding:0.4rem;" onchange="updateMiPron(${p.id})">
+          </div>
+          <button class="bomba-btn${pron.bomba?' active':''}" id="bomba-btn-${p.id}" ${bombBloq?'disabled title="Ya usaste tu bomba"':''} onclick="toggleBomba(${p.id})">💣</button>
+          <span style="font-size:0.7rem;color:var(--text2);">×${MULT[p.fase]||1}${pron.bomba?'×2':''}</span>
+        </div>`;
+      }).join('')}
+    </div>`;
+  }
+
+  // Enviados
+  const elEnv = document.getElementById('mis-pron-enviados');
+  if (!enviados.length) {
+    elEnv.innerHTML = '<div class="empty">Aún no hay partidos cerrados.</div>';
+  } else {
+    elEnv.innerHTML = `<div class="card">
+      ${enviados.map(p => {
+        const pron = j.pronosticos?.[p.id];
+        const jugado = p.gl !== null && p.gl !== undefined;
+        const pts = pron && jugado ? calcPuntos(pron, p.gl, p.gv, pron.bomba, p.fase) : null;
+        return `<div class="pron-row">
+          <span style="font-size:0.85rem;">${p.local} vs ${p.visitante}</span>
+          <span style="font-size:0.82rem;color:var(--text2);">${pron ? pron.gl+'-'+pron.gv+(pron.bomba?'💣':'') : '—'}</span>
+          <span style="font-size:0.78rem;color:var(--text2);">${jugado ? '('+p.gl+'-'+p.gv+')' : 'Pendiente resultado'}</span>
+          <span class="fase-tag" style="font-size:0.65rem;">${MULT[p.fase]}x</span>
+          <span class="chip${pts===null?'':pts>0?' pos':' neg'}">${pts===null?'?':pts}</span>
+        </div>`;
+      }).join('')}
+    </div>`;
+  }
+}
+function updateMiPron(pid) {
+  const gl = document.getElementById('mp-gl-'+pid).value;
+  const gv = document.getElementById('mp-gv-'+pid).value;
+  if (!misPronsTemp[pid]) misPronsTemp[pid] = { gl:'', gv:'', bomba:false };
+  misPronsTemp[pid].gl = parseInt(gl) || 0;
+  misPronsTemp[pid].gv = parseInt(gv) || 0;
+}
+function toggleBomba(pid) {
+  const d = ld();
+  const j = d.jugadores.find(x => x.id === miJugadorId);
+  if (!j) return;
+  // Verificar si ya usó bomba en pronósticos guardados (en otro partido)
+  const bombUsadaOtro = Object.entries(j.pronosticos||{}).some(([k,v]) => v.bomba && parseInt(k) !== pid);
+  if (bombUsadaOtro) { alert('Ya tienes el partido bomba usado en otro partido guardado.'); return; }
+  if (!misPronsTemp[pid]) misPronsTemp[pid] = { gl:0, gv:0, bomba:false };
+  // Quitar bomba de otros pendientes en temp
+  Object.keys(misPronsTemp).forEach(k => { if (parseInt(k) !== pid) misPronsTemp[k].bomba = false; });
+  misPronsTemp[pid].bomba = !misPronsTemp[pid].bomba;
+  renderMisPronosticos();
+}
+function guardarMisPron() {
+  if (!miJugadorId) return;
+  const d = ld();
+  const j = d.jugadores.find(x => x.id === miJugadorId);
+  if (!j) return;
+  // Validar que los partidos aún están abiertos
+  let saved = 0;
+  Object.entries(misPronsTemp).forEach(([pid, pron]) => {
+    const p = d.partidos.find(x => x.id === parseInt(pid));
+    if (!p || partidoCerrado(p)) return; // ignorar cerrados
+    if (pron.gl === '' || pron.gv === '') return;
+    if (!j.pronosticos) j.pronosticos = {};
+    j.pronosticos[parseInt(pid)] = { gl: parseInt(pron.gl)||0, gv: parseInt(pron.gv)||0, bomba: !!pron.bomba };
+    saved++;
+  });
+  sv(d);
+  // Actualizar temp con lo guardado
+  misPronsTemp = JSON.parse(JSON.stringify(j.pronosticos || {}));
+  const msg = document.getElementById('msg-mis-pron');
+  msg.textContent = `✓ ${saved} pronóstico(s) guardado(s).`;
+  msg.className = 'msg ok';
+  setTimeout(() => { msg.textContent=''; }, 3000);
+  renderMisPronosticos();
+}
+
+// ─── VER PRONÓSTICOS (público solo partidos cerrados) ──────────────────
+function renderPronosticosViewSection() {
+  const d = ld();
+  const hayJugados = d.partidos.some(p => partidoCerrado(p));
+  document.getElementById('pron-view-bloqueado').style.display = isAdmin || hayJugados ? 'none' : '';
+  document.getElementById('pron-view-content').style.display = isAdmin || hayJugados ? '' : 'none';
+  if (isAdmin || hayJugados) {
+    const sel = document.getElementById('select-jugador-pron');
+    sel.innerHTML = d.jugadores.map(j => `<option value="${j.id}">${j.nombre}</option>`).join('');
+    renderPronosticosView();
+  }
+}
+function renderPronosticosView() {
+  const d = ld();
+  const jid = parseInt(document.getElementById('select-jugador-pron').value);
+  const j = d.jugadores.find(x => x.id === jid);
+  const el = document.getElementById('lista-pronosticos-view');
+  if (!j) { el.innerHTML = ''; return; }
+  // Solo mostrar partidos cerrados (o todos si admin)
+  const partidos = d.partidos.filter(p => isAdmin || partidoCerrado(p));
+  if (!partidos.length) { el.innerHTML = '<div class="empty">No hay partidos cerrados aún.</div>'; return; }
+  el.innerHTML = `<div class="card">${partidos.map(p => {
+    const pron = (j.pronosticos||{})[p.id];
+    const jugado = p.gl !== null && p.gl !== undefined;
+    const pts = pron && jugado ? calcPuntos(pron, p.gl, p.gv, pron.bomba, p.fase) : null;
+    const exacto = pron && jugado && pron.gl==p.gl && pron.gv==p.gv;
+    return `<div class="pron-row">
+      <span>${p.local} vs ${p.visitante}</span>
+      <span style="font-size:0.82rem;color:var(--text2);">${pron ? pron.gl+'-'+pron.gv+(pron.bomba?'💣':'') : '—'}</span>
+      <span style="font-size:0.78rem;color:var(--text2);">${jugado ? '('+p.gl+'-'+p.gv+')' : 'Sin resultado'}</span>
+      <span class="fase-tag" style="font-size:0.65rem;">${MULT[p.fase]}x</span>
+      <span class="chip${exacto?' exact':pts>0?' pos':pts===0?' neg':''}">${pts===null?'?':pts}</span>
+    </div>`;
+  }).join('')}</div>`;
+}
+
+// ─── PREVIOS ──────────────────────────────────────────────────────────
+function renderPrevios() {
+  const d = ld();
+  const el = document.getElementById('lista-previos');
+  const empty = document.getElementById('previos-empty');
+  const ks = Object.keys(d.previosAciertos||{});
+  if (!ks.length) { el.innerHTML=''; empty.style.display=''; return; }
+  empty.style.display='none';
+  let h = '<div class="pvc-grid">';
+  PREVIOS_CATS.forEach(cat => {
+    const acc = d.previosAciertos[cat.id] || [];
+    if (!acc.length) return;
+    const ns = acc.map(id => { const j=d.jugadores.find(x=>x.id===id); return j?j.nombre:'?'; });
+    h += `<div class="pvc"><div><div class="pvc-label">${cat.label}</div><div class="pvc-val">${ns.join(', ')}</div></div><div class="pvc-pts">+${cat.pts}</div></div>`;
+  });
+  h += '</div>';
+  el.innerHTML = h;
+}
+
+// ─── ADMIN: JUGADORES ────────────────────────────────────────────────
+function addJugador() {
+  const n = document.getElementById('adm-jugador-nombre').value.trim();
+  const msg = document.getElementById('msg-jugador');
+  if (!n) { msg.textContent='Introduce un nombre.'; msg.className='msg err'; return; }
+  const d = ld();
+  if (d.jugadores.find(j=>j.nombre.toLowerCase()===n.toLowerCase())) {
+    msg.textContent='Ya existe ese nombre.'; msg.className='msg err'; return;
+  }
+  const id = Date.now();
+  d.jugadores.push({ id, nombre:n, pronosticos:{} });
+  sv(d);
+  document.getElementById('adm-jugador-nombre').value='';
+  msg.textContent=`✓ ${n} añadido.`; msg.className='msg ok';
+  renderAdmJugadores();
+}
+function renderAdmJugadores() {
+  const d = ld();
+  const el = document.getElementById('lista-jugadores-adm');
+  if (!d.jugadores.length) { el.innerHTML='<div class="empty">No hay participantes.</div>'; return; }
+  el.innerHTML = d.jugadores.map(j =>
+    `<div style="display:flex;justify-content:space-between;align-items:center;padding:0.6rem 0;border-bottom:1px solid var(--border);">
+      <span>${j.nombre}</span>
+      <button class="btn btn-sm btn-red" onclick="delJugador(${j.id})">Eliminar</button>
+    </div>`
+  ).join('');
+}
+function delJugador(id) {
+  const d = ld();
+  d.jugadores = d.jugadores.filter(j=>j.id!==id);
+  sv(d); renderAdmJugadores();
+}
+
+// ─── ADMIN: PARTIDOS ──────────────────────────────────────────────────
+function addPartido() {
+  const local = document.getElementById('adm-local').value.trim();
+  const visitante = document.getElementById('adm-visitante').value.trim();
+  const fase = document.getElementById('adm-fase').value;
+  const datetime = document.getElementById('adm-datetime').value;
+  const grupo = document.getElementById('adm-grupo').value.trim();
+  const msg = document.getElementById('msg-partido');
+  if (!local || !visitante) { msg.textContent='Rellena los equipos.'; msg.className='msg err'; return; }
+  const d = ld();
+  const id = Date.now();
+  d.partidos.push({ id, local, visitante, fase, datetime, grupo, gl:null, gv:null });
+  sv(d);
+  ['adm-local','adm-visitante','adm-datetime','adm-grupo'].forEach(id=>document.getElementById(id).value='');
+  msg.textContent=`✓ ${local} vs ${visitante} añadido.`; msg.className='msg ok';
+  renderAdmPartidos();
+}
+function renderAdmPartidos() {
+  const d = ld();
+  const el = document.getElementById('lista-partidos-adm');
+  const empty = document.getElementById('partidos-adm-empty');
+  if (!d.partidos.length) { el.innerHTML=''; empty.style.display=''; return; }
+  empty.style.display='none';
+  el.innerHTML = d.partidos.map(p => {
+    const cerrado = partidoCerrado(p);
+    const dtStr = p.datetime ? new Date(p.datetime).toLocaleString('es-ES',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}) : '—';
+    return `<div style="display:flex;justify-content:space-between;align-items:center;padding:0.6rem 0;border-bottom:1px solid var(--border);gap:0.5rem;flex-wrap:wrap;">
+      <div>
+        <span style="font-size:0.88rem;">${p.local} vs ${p.visitante}</span>
+        <span class="fase-tag" style="margin-left:0.5rem;">${MULT_LABEL[p.fase]}</span>
+        ${cerrado ? '<span class="cerrado-badge" style="margin-left:0.4rem;">Cerrado</span>' : '<span class="abierto-badge" style="margin-left:0.4rem;">Abierto</span>'}
+      </div>
+      <div style="display:flex;align-items:center;gap:0.5rem;">
+        <span style="font-size:0.75rem;color:var(--text2);">🕐 ${dtStr}</span>
+        <button class="btn btn-sm btn-red" onclick="delPartido(${p.id})">✕</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+function delPartido(id) {
+  const d = ld();
+  d.partidos = d.partidos.filter(p=>p.id!==id);
+  d.jugadores.forEach(j => { if(j.pronosticos) delete j.pronosticos[id]; });
+  sv(d); renderAdmPartidos();
+}
+
+// ─── ADMIN: RESULTADOS ────────────────────────────────────────────────
+function renderAdmResultados() {
+  const d = ld();
+  const sel = document.getElementById('adm-partido-sel');
+  const jugados = d.partidos.filter(p => p.gl === null || p.gl === undefined);
+  sel.innerHTML = jugados.length
+    ? jugados.map(p=>`<option value="${p.id}">${p.local} vs ${p.visitante}</option>`).join('')
+    : '<option value="">No hay partidos pendientes</option>';
+  renderPronAdm();
+}
+function renderPronAdm() {
+  const d = ld();
+  const pid = parseInt(document.getElementById('adm-partido-sel').value);
+  const p = d.partidos.find(x=>x.id===pid);
+  const el = document.getElementById('adm-pron-container');
+  if (!p || !d.jugadores.length) { el.innerHTML=''; return; }
+  el.innerHTML = `<p style="font-size:0.8rem;color:var(--text2);margin-bottom:0.75rem;">Pronósticos registrados por cada participante:</p>
+    <div class="card2">${d.jugadores.map(j => {
+      const pron = (j.pronosticos||{})[p.id];
+      return `<div style="display:flex;justify-content:space-between;align-items:center;padding:0.5rem 0;border-bottom:1px solid var(--border);">
+        <span style="font-size:0.88rem;">${j.nombre}</span>
+        <span style="font-size:0.88rem;color:${pron?'var(--text)':'var(--text2)'};">${pron ? pron.gl+'-'+pron.gv+(pron.bomba?'💣':'') : '—'}</span>
+      </div>`;
+    }).join('')}</div>`;
+}
+function guardarResultado() {
+  const d = ld();
+  const pid = parseInt(document.getElementById('adm-partido-sel').value);
+  const gl = parseInt(document.getElementById('adm-gl').value);
+  const gv = parseInt(document.getElementById('adm-gv').value);
+  const msg = document.getElementById('msg-resultado');
+  if (isNaN(pid)) { msg.textContent='Selecciona un partido.'; msg.className='msg err'; return; }
+  const p = d.partidos.find(x=>x.id===pid);
+  if (!p) return;
+  p.gl = gl; p.gv = gv;
+  sv(d);
+  msg.textContent='✓ Resultado guardado y puntos calculados.'; msg.className='msg ok';
+  renderAdmResultados();
+}
+
+// ─── ADMIN: PREVIOS ───────────────────────────────────────────────────
+function renderAdmPrevios() {
+  const d = ld();
+  const el = document.getElementById('adm-previos-form');
+  el.innerHTML = PREVIOS_CATS.map(cat => {
+    const acc = d.previosAciertos[cat.id] || [];
+    return `<div class="card2">
+      <div style="display:flex;justify-content:space-between;margin-bottom:0.6rem;">
+        <span style="font-weight:600;font-size:0.9rem;">${cat.label}</span>
+        <span style="color:var(--gold);font-size:0.85rem;">+${cat.pts} pts</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+        ${d.jugadores.map(j=>`
+          <label style="display:flex;align-items:center;gap:0.3rem;font-size:0.85rem;cursor:pointer;">
+            <input type="checkbox" id="pv-${cat.id}-${j.id}" ${acc.includes(j.id)?'checked':''}> ${j.nombre}
+          </label>`).join('')}
+      </div>
+    </div>`;
+  }).join('');
+}
+function guardarPrevios() {
+  const d = ld();
+  PREVIOS_CATS.forEach(cat => {
+    d.previosAciertos[cat.id] = d.jugadores.filter(j => document.getElementById(`pv-${cat.id}-${j.id}`)?.checked).map(j=>j.id);
+  });
+  sv(d);
+  const msg = document.getElementById('msg-previos');
+  msg.textContent='✓ Premios previos guardados.'; msg.className='msg ok';
+  setTimeout(()=>{msg.textContent='';},3000);
+}
+
+// ─── CONFIG ───────────────────────────────────────────────────────────
+function cambiarPwd() {
+  const p1 = document.getElementById('cfg-pwd1').value;
+  const p2 = document.getElementById('cfg-pwd2').value;
+  const msg = document.getElementById('msg-cfg-pwd');
+  if (!p1) { msg.textContent='Introduce la nueva contraseña.'; msg.className='msg err'; return; }
+  if (p1 !== p2) { msg.textContent='Las contraseñas no coinciden.'; msg.className='msg err'; return; }
+  const d = ld(); d.pwd = p1; sv(d);
+  msg.textContent='✓ Contraseña cambiada.'; msg.className='msg ok';
+  document.getElementById('cfg-pwd1').value=''; document.getElementById('cfg-pwd2').value='';
+}
+function resetData() {
+  localStorage.removeItem(KEY);
+  location.reload();
+}
+
+// ─── ADMIN RENDER ─────────────────────────────────────────────────────
+function renderAdmin() {
+  renderAdmJugadores();
+  renderAdmPartidos();
+  renderAdmResultados();
+  renderAdmPrevios();
+}
+
+
+// ─── FIXTURE MUNDIAL 2026 ─────────────────────────────────────────────
+// Horas en horario de España peninsular (CEST = UTC+2)
+const PARTIDOS_MUNDIAL = [
+  // JORNADA 1
+  { local:"México",           visitante:"Sudáfrica",        fase:"grupos", grupo:"A", datetime:"2026-06-11T19:00" },
+  { local:"Corea del Sur",    visitante:"República Checa",  fase:"grupos", grupo:"A", datetime:"2026-06-12T02:00" },
+  { local:"Canadá",           visitante:"Bosnia y Herz.",   fase:"grupos", grupo:"B", datetime:"2026-06-12T19:00" },
+  { local:"Estados Unidos",   visitante:"Paraguay",         fase:"grupos", grupo:"D", datetime:"2026-06-13T01:00" },
+  { local:"Qatar",            visitante:"Suiza",            fase:"grupos", grupo:"B", datetime:"2026-06-13T19:00" },
+  { local:"Brasil",           visitante:"Marruecos",        fase:"grupos", grupo:"C", datetime:"2026-06-13T22:00" },
+  { local:"Haití",            visitante:"Escocia",          fase:"grupos", grupo:"C", datetime:"2026-06-14T01:00" },
+  { local:"Australia",        visitante:"Turquía",          fase:"grupos", grupo:"D", datetime:"2026-06-14T04:00" },
+  { local:"Alemania",         visitante:"Curazao",          fase:"grupos", grupo:"E", datetime:"2026-06-14T17:00" },
+  { local:"Países Bajos",     visitante:"Japón",            fase:"grupos", grupo:"F", datetime:"2026-06-14T20:00" },
+  { local:"Costa de Marfil",  visitante:"Ecuador",          fase:"grupos", grupo:"E", datetime:"2026-06-14T23:00" },
+  { local:"Suecia",           visitante:"Túnez",            fase:"grupos", grupo:"F", datetime:"2026-06-15T02:00" },
+  { local:"España",           visitante:"Cabo Verde",       fase:"grupos", grupo:"H", datetime:"2026-06-15T16:00" },
+  { local:"Bélgica",          visitante:"Egipto",           fase:"grupos", grupo:"G", datetime:"2026-06-15T19:00" },
+  { local:"Arabia Saudita",   visitante:"Uruguay",          fase:"grupos", grupo:"H", datetime:"2026-06-15T22:00" },
+  { local:"Irán",             visitante:"Nueva Zelanda",    fase:"grupos", grupo:"G", datetime:"2026-06-16T01:00" },
+  { local:"Francia",          visitante:"Senegal",          fase:"grupos", grupo:"I", datetime:"2026-06-16T19:00" },
+  { local:"Irak",             visitante:"Noruega",          fase:"grupos", grupo:"I", datetime:"2026-06-16T22:00" },
+  { local:"Argentina",        visitante:"Argelia",          fase:"grupos", grupo:"J", datetime:"2026-06-17T01:00" },
+  { local:"Austria",          visitante:"Jordania",         fase:"grupos", grupo:"J", datetime:"2026-06-17T04:00" },
+  { local:"Portugal",         visitante:"RD del Congo",     fase:"grupos", grupo:"K", datetime:"2026-06-17T17:00" },
+  { local:"Inglaterra",       visitante:"Croacia",          fase:"grupos", grupo:"L", datetime:"2026-06-17T20:00" },
+  { local:"Ghana",            visitante:"Panamá",           fase:"grupos", grupo:"L", datetime:"2026-06-17T23:00" },
+  { local:"Uzbekistán",       visitante:"Colombia",         fase:"grupos", grupo:"K", datetime:"2026-06-18T02:00" },
+  // JORNADA 2
+  { local:"República Checa",  visitante:"Sudáfrica",        fase:"grupos", grupo:"A", datetime:"2026-06-18T16:00" },
+  { local:"Suiza",            visitante:"Bosnia y Herz.",   fase:"grupos", grupo:"B", datetime:"2026-06-18T19:00" },
+  { local:"Canadá",           visitante:"Qatar",            fase:"grupos", grupo:"B", datetime:"2026-06-18T22:00" },
+  { local:"México",           visitante:"Corea del Sur",    fase:"grupos", grupo:"A", datetime:"2026-06-19T01:00" },
+  { local:"Estados Unidos",   visitante:"Australia",        fase:"grupos", grupo:"D", datetime:"2026-06-19T19:00" },
+  { local:"Escocia",          visitante:"Marruecos",        fase:"grupos", grupo:"C", datetime:"2026-06-19T22:00" },
+  { local:"Brasil",           visitante:"Haití",            fase:"grupos", grupo:"C", datetime:"2026-06-20T00:30" },
+  { local:"Turquía",          visitante:"Paraguay",         fase:"grupos", grupo:"D", datetime:"2026-06-20T03:00" },
+  { local:"Países Bajos",     visitante:"Suecia",           fase:"grupos", grupo:"F", datetime:"2026-06-20T17:00" },
+  { local:"Alemania",         visitante:"Costa de Marfil",  fase:"grupos", grupo:"E", datetime:"2026-06-20T20:00" },
+  { local:"Ecuador",          visitante:"Curazao",          fase:"grupos", grupo:"E", datetime:"2026-06-21T02:00" },
+  { local:"Túnez",            visitante:"Japón",            fase:"grupos", grupo:"F", datetime:"2026-06-21T04:00" },
+  { local:"España",           visitante:"Arabia Saudita",   fase:"grupos", grupo:"H", datetime:"2026-06-21T16:00" },
+  { local:"Bélgica",          visitante:"Irán",             fase:"grupos", grupo:"G", datetime:"2026-06-21T19:00" },
+  { local:"Uruguay",          visitante:"Cabo Verde",       fase:"grupos", grupo:"H", datetime:"2026-06-21T22:00" },
+  { local:"Nueva Zelanda",    visitante:"Egipto",           fase:"grupos", grupo:"G", datetime:"2026-06-22T01:00" },
+  { local:"Argentina",        visitante:"Austria",          fase:"grupos", grupo:"J", datetime:"2026-06-22T17:00" },
+  { local:"Francia",          visitante:"Irak",             fase:"grupos", grupo:"I", datetime:"2026-06-22T21:00" },
+  { local:"Noruega",          visitante:"Senegal",          fase:"grupos", grupo:"I", datetime:"2026-06-23T00:00" },
+  { local:"Jordania",         visitante:"Argelia",          fase:"grupos", grupo:"J", datetime:"2026-06-23T03:00" },
+  { local:"Portugal",         visitante:"Uzbekistán",       fase:"grupos", grupo:"K", datetime:"2026-06-23T17:00" },
+  { local:"Inglaterra",       visitante:"Ghana",            fase:"grupos", grupo:"L", datetime:"2026-06-23T20:00" },
+  { local:"Panamá",           visitante:"Croacia",          fase:"grupos", grupo:"L", datetime:"2026-06-23T23:00" },
+  { local:"Colombia",         visitante:"RD del Congo",     fase:"grupos", grupo:"K", datetime:"2026-06-24T02:00" },
+  // JORNADA 3
+  { local:"Suiza",            visitante:"Canadá",           fase:"grupos", grupo:"B", datetime:"2026-06-24T19:00" },
+  { local:"Bosnia y Herz.",   visitante:"Qatar",            fase:"grupos", grupo:"B", datetime:"2026-06-24T19:00" },
+  { local:"Marruecos",        visitante:"Haití",            fase:"grupos", grupo:"C", datetime:"2026-06-24T22:00" },
+  { local:"Brasil",           visitante:"Escocia",          fase:"grupos", grupo:"C", datetime:"2026-06-24T22:00" },
+  { local:"Sudáfrica",        visitante:"Corea del Sur",    fase:"grupos", grupo:"A", datetime:"2026-06-25T01:00" },
+  { local:"República Checa",  visitante:"México",           fase:"grupos", grupo:"A", datetime:"2026-06-25T01:00" },
+  { local:"Curazao",          visitante:"Costa de Marfil",  fase:"grupos", grupo:"E", datetime:"2026-06-25T20:00" },
+  { local:"Ecuador",          visitante:"Alemania",         fase:"grupos", grupo:"E", datetime:"2026-06-25T20:00" },
+  { local:"Japón",            visitante:"Suecia",           fase:"grupos", grupo:"F", datetime:"2026-06-25T23:00" },
+  { local:"Túnez",            visitante:"Países Bajos",     fase:"grupos", grupo:"F", datetime:"2026-06-25T23:00" },
+  { local:"Paraguay",         visitante:"Australia",        fase:"grupos", grupo:"D", datetime:"2026-06-26T02:00" },
+  { local:"Turquía",          visitante:"Estados Unidos",   fase:"grupos", grupo:"D", datetime:"2026-06-26T02:00" },
+  { local:"Noruega",          visitante:"Francia",          fase:"grupos", grupo:"I", datetime:"2026-06-26T19:00" },
+  { local:"Senegal",          visitante:"Irak",             fase:"grupos", grupo:"I", datetime:"2026-06-26T19:00" },
+  { local:"Cabo Verde",       visitante:"Arabia Saudita",   fase:"grupos", grupo:"H", datetime:"2026-06-27T00:00" },
+  { local:"Uruguay",          visitante:"España",           fase:"grupos", grupo:"H", datetime:"2026-06-27T00:00" },
+  { local:"Egipto",           visitante:"Irán",             fase:"grupos", grupo:"G", datetime:"2026-06-27T03:00" },
+  { local:"Nueva Zelanda",    visitante:"Bélgica",          fase:"grupos", grupo:"G", datetime:"2026-06-27T03:00" },
+  { local:"Croacia",          visitante:"Ghana",            fase:"grupos", grupo:"L", datetime:"2026-06-27T21:00" },
+  { local:"Panamá",           visitante:"Inglaterra",       fase:"grupos", grupo:"L", datetime:"2026-06-27T21:00" },
+  { local:"Colombia",         visitante:"Portugal",         fase:"grupos", grupo:"K", datetime:"2026-06-27T23:30" },
+  { local:"RD del Congo",     visitante:"Uzbekistán",       fase:"grupos", grupo:"K", datetime:"2026-06-27T23:30" },
+  { local:"Argelia",          visitante:"Austria",          fase:"grupos", grupo:"J", datetime:"2026-06-28T02:00" },
+  { local:"Jordania",         visitante:"Argentina",        fase:"grupos", grupo:"J", datetime:"2026-06-28T02:00" },
+];
+
+function loadMundial() {
+  const d = ld();
+  let added = 0;
+  PARTIDOS_MUNDIAL.forEach(p => {
+    if (d.partidos.find(x => x.local === p.local && x.visitante === p.visitante)) return;
+    d.partidos.push({
+      id: Date.now() + Math.floor(Math.random()*100000),
+      local: p.local, visitante: p.visitante,
+      fase: p.fase, grupo: p.grupo,
+      datetime: p.datetime,
+      gl: null, gv: null
+    });
+    added++;
+  });
+  sv(d);
+  const msg = document.getElementById("msg-partido");
+  msg.textContent = "✓ " + added + " partidos cargados.";
+  msg.className = "msg ok";
+  renderAdmPartidos();
+}
+
+// ─── INIT ─────────────────────────────────────────────────────────────
+renderClasificacion();
+</script>
+</body>
+</html>
